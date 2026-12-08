@@ -19,7 +19,6 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/galeri', [HomeController::class, 'galeri'])->name('galeri');
 Route::get('/mobil/{car}', [HomeController::class, 'show'])->name('cars.show'); // {car} = slug (BAB 12)
-Route::get('/admin/orders/export', [Admin\OrderController::class, 'export'])->name('admin.orders.export');
 
 // Halaman login & daftar hanya untuk yang belum login
 Route::middleware('guest')->group(function () {
@@ -61,6 +60,7 @@ Route::middleware(['auth', 'isAdmin'])->prefix('admin')->name('admin.')->group(f
     Route::get('orders', [Admin\OrderController::class, 'index'])->name('orders.index');
     Route::put('orders/{order}', [Admin\OrderController::class, 'update'])->name('orders.update');
     Route::get('orders/{order}/ktp', [Admin\OrderController::class, 'document'])->name('orders.document');
+    Route::get('orders/export', [Admin\OrderController::class, 'export'])->name('admin.orders.export');
 
     Route::resource('users', Admin\UserController::class)->except('show');
 });
