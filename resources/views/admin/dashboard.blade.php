@@ -11,6 +11,7 @@
     @foreach ([
         ['Total mobil', $statistik['mobil'], 'bi-car-front', 'primary', route('admin.cars.index')],
         ['Mobil tersedia', $statistik['tersedia'], 'bi-check-circle', 'success', route('admin.cars.index', ['status' => 'tersedia'])],
+        ['Total Nilai Mobil tersedia', $statistik['tersedia'], 'bi-check-circle', 'success', route('admin.cars.index', ['status' => 'tersedia'])],
         ['Pesanan menunggu', $statistik['pesanan_baru'], 'bi-hourglass-split', 'warning', route('admin.orders.index', ['status' => 'Pending'])],
         ['Jumlah buyer', $statistik['buyer'], 'bi-people', 'info', route('admin.users.index', ['role' => 'buyer'])],
     ] as [$label, $nilai, $ikon, $warna, $url])
