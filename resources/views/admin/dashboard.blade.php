@@ -11,11 +11,11 @@
     @foreach ([
         ['Total mobil', $statistik['mobil'], 'bi-car-front', 'primary', route('admin.cars.index')],
         ['Mobil tersedia', $statistik['tersedia'], 'bi-check-circle', 'success', route('admin.cars.index', ['status' => 'tersedia'])],
-        ['Total Nilai Mobil tersedia', $statistik['nilai_tersedia'], 'bi-check-circle', 'success', route('admin.cars.index', ['status' => 'tersedia'])],
+        ['Total Nilai Mobil tersedia', rupiah($statistik['nilai_tersedia']), 'bi-check-circle', 'success', route('admin.cars.index', ['status' => 'tersedia'])],
         ['Pesanan menunggu', $statistik['pesanan_baru'], 'bi-hourglass-split', 'warning', route('admin.orders.index', ['status' => 'Pending'])],
         ['Jumlah buyer', $statistik['buyer'], 'bi-people', 'info', route('admin.users.index', ['role' => 'buyer'])],
     ] as [$label, $nilai, $ikon, $warna, $url])
-        <div class="col-6 col-lg-3">
+        <div class="col-6 col-md-4 col-lg">
             <a href="{{ $url }}" class="card border-0 shadow-sm text-decoration-none h-100">
                 <div class="card-body d-flex align-items-center gap-3">
                     <i class="bi {{ $ikon }} fs-2 text-{{ $warna }}"></i>
