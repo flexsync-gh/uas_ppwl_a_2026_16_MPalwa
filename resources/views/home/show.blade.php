@@ -77,7 +77,7 @@
                     @else
                         <h5>Pesan Mobil Ini</h5>
                         @include('partials.errors')
-                        <form action="{{ route('buyer.orders.store', $car) }}" method="POST">
+                        <form action="{{ route('buyer.orders.store', $car) }}" method="POST" enctype="multipart/form-data">
                             @csrf
                             <div class="mb-2">
                                 <label class="form-label">No. HP / WhatsApp</label>
@@ -85,8 +85,8 @@
                             </div>
                             <div class="mb-2">
                                 <label class="form-label">Foto/scan KTP <small class="text-muted">(pdf/jpg/png, maks 2 MB)</small></label>
-                                <!-- <input type="file" name="document" class="form-control" accept=".pdf,.jpg,.jpeg,.png" required> -->
-                                <input type="file" name="document" accept=".pdf,.jpg,.jpeg,.png" class="form-control" multiple required>
+                                <input type="file" name="document" class="form-control" accept=".pdf,.jpg,.jpeg,.png" required>
+                                <!-- <input type="file" name="document" accept=".pdf,.jpg,.jpeg,.png" class="form-control" multiple required> -->
                             </div>
                             <div class="mb-3">
                                 <label class="form-label">Catatan <small class="text-muted">(opsional)</small></label>

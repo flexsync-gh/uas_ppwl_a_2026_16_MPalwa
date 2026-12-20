@@ -15,6 +15,7 @@ class DashboardController extends Controller
         $statistik = [
             'mobil'          => Car::count(),
             'tersedia'       => Car::where('status', 'tersedia')->count(),
+            'nilai_tersedia' => Car::where('status', 'tersedia')->sum('price'),
             'pesanan_baru'   => Order::where('status', 'Pending')->count(),
             'buyer'          => User::where('role', 'buyer')->count(),
         ];

@@ -60,7 +60,7 @@ Route::middleware(['auth', 'isAdmin'])->prefix('admin')->name('admin.')->group(f
     Route::get('orders', [Admin\OrderController::class, 'index'])->name('orders.index');
     Route::put('orders/{order}', [Admin\OrderController::class, 'update'])->name('orders.update');
     Route::get('orders/{order}/ktp', [Admin\OrderController::class, 'document'])->name('orders.document');
-    Route::get('orders/export', [Admin\OrderController::class, 'export'])->name('admin.orders.export');
+    Route::get('orders/export', [Admin\OrderController::class, 'export'])->name('orders.export');
 
     Route::resource('users', Admin\UserController::class)->except('show');
 });
